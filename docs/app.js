@@ -324,6 +324,9 @@
       "Easy for young children": "Kids",
       "Free public showers": "Showers",
       "Sun beds available": "Sun beds",
+      "Good for windsurfing": "Windsurf",
+      "Good for kite surfing": "Kitesurf",
+      "No lifeguard": "No lifeguard",
     };
     return map[label] || label;
   }

@@ -40,7 +40,7 @@
       </svg>
       <div>
         <p class="brand-title">Jeju Beach Finder</p>
-        <p class="brand-sub">17 beaches, one decision</p>
+        <p class="brand-sub">26 spots, one decision</p>
       </div>
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode"></button>
     </div>
@@ -121,7 +121,12 @@
           <h2 id="mapHeading" class="panel-title"><i data-lucide="map"></i> Map</h2>
           <p class="panel-sub">Markers show only beaches matching your filters. Click a name to open it on Naver Map.</p>
         </div>
-        <div class="legend" id="mapLegend"></div>
+        <div class="map-head-actions">
+          <div class="legend" id="mapLegend"></div>
+          <a class="tide-weather-link" href="https://www.badatime.com/67/tide" target="_blank" rel="noopener" data-testid="link-tide-weather">
+            <i data-lucide="cloud-sun"></i> Tide &amp; weather forecast
+          </a>
+        </div>
       </div>
       <div class="map-wrap">
         <div id="map" data-testid="map-beaches"></div>

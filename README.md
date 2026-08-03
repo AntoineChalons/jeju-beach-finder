@@ -22,21 +22,23 @@ A sortable comparison dashboard, interactive map, and recommendation engine for 
 - [Guide: adding a beach](#guide-adding-a-beach)
   - [When the beach isn't listed on Naver Map](#when-the-beach-isnt-listed-on-naver-map)
 - [Guide: adding a new criterion](#guide-adding-a-new-criterion)
+- [Research notes: lifeguard status corrections](#research-notes-lifeguard-status-corrections)
 - [Contributing](#contributing)
 
 ---
 
 ## What this project does
 
-17 beaches on Jeju Island are scored against 9 boolean criteria (sand, photo-worthiness, snorkeling, surfing, cafes nearby, free parking, kid-friendliness, free public showers, sun beds). Users can:
+26 spots on Jeju Island — 17 official beaches plus 9 additional unsupervised coves, ports, and wind/kite-sports launch points — are scored against 12 boolean criteria (sand, photo-worthiness, snorkeling, surfing, cafes nearby, free parking, kid-friendliness, free public showers, sun beds, windsurfing, kitesurfing, no lifeguard). Users can:
 
 - Filter by **coast** (North / East / South / West) via radio buttons
-- Filter by any combination of the 9 **criteria** via checkboxes
+- Filter by any combination of the 12 **criteria** via checkboxes
 - See results update live across three synced views:
   - A **recommendation panel** ranking the top 3 matches
   - An **interactive map** (MapLibre GL JS + OpenFreeMap tiles) showing only matching beaches
   - A **sortable comparison table** with a match-count column
 - Click any beach name (table, map popup, or recommendation card) to open its real listing on **Naver Map** in a new tab
+- Open a **live tide & weather forecast** for Jeju (linked next to the map, sourced from [badatime.com](https://www.badatime.com/67/tide), which republishes official Korea Hydrographic and Oceanographic Agency tide data alongside KMA-sourced wind/wave forecasts)
 - Toggle **dark/light mode** (follows system preference, no persistence — see [Design decisions](#design-decisions))
 - Use it comfortably on **mobile** (collapsible filter drawer)
 
@@ -45,6 +47,8 @@ A sortable comparison dashboard, interactive map, and recommendation engine for 
 - **No `localStorage` / cookies.** Theme is re-derived from `prefers-color-scheme` on every load. This is intentional — the project has no backend to justify persisted client state, and it keeps the app trivially embeddable/sandboxable.
 - **No backend.** All data lives in `data.js` and ships with the page. Updating the dataset means editing a file and redeploying — see the guides below.
 - **Naver Map, not an embedded map SDK.** The interactive map runs on MapLibre GL JS with free [OpenFreeMap](https://openfreemap.org/) tiles (no API key required). Naver's own Maps JavaScript SDK requires a Naver Cloud Platform Client ID, which this project does not have configured. Every beach name/marker still deep-links to the real Naver Map listing, satisfying the "click through to Naver" requirement without the paid SDK dependency.
+- **"No lifeguard" is a criterion, not a warning banner.** It's modeled as a plain boolean like every other criterion so it slots into the existing filter/sort/recommend machinery for free. Several official Jeju-designated beaches (Hyeopjae, Hamdeok, Woljeongri) are correctly `noLifeguard: false` despite being informally described as unsupervised in some travel write-ups — see the [research notes](#research-notes-lifeguard-status-corrections) below. Treat this field as informational, not a safety guarantee; always check current conditions and posted signage on-site.
+- **One tide/weather link, not a per-beach forecast.** All spots share the same island-wide link rather than a per-beach deep link, since Jeju's tide/wind data is published per named observation station, not per beach.
 
 ---
 
@@ -59,6 +63,7 @@ A sortable comparison dashboard, interactive map, and recommendation engine for 
 | Map tiles | [OpenFreeMap](https://openfreemap.org/) (Positron style) | Free vector tiles, no API key, no usage cap |
 | Icons | [Lucide](https://lucide.dev/) via unpkg CDN | Consistent, tree-shakeable icon set, loaded as a UMD bundle |
 | Fonts | Cabinet Grotesk (display) + Satoshi (body) via [Fontshare](https://www.fontshare.com/) | Distinctive, license-friendly type pairing |
+| Tide/weather data | [badatime.com](https://www.badatime.com/67/tide) (republishes [KHOA](https://www.khoa.go.kr/swtc/main.do) tide predictions + KMA wind/wave forecasts) | One combined, free, no-signup page covering both tide times and marine weather for Jeju |
 
 No `package.json`, no `node_modules`, no bundler. Open `index.html` in a browser (or serve the folder statically) and it runs.
 
@@ -130,10 +135,15 @@ const CRITERIA = [
   { key: "kids",     label: "Easy for young children",    icon: "baby" },
   { key: "showers",  label: "Free public showers",        icon: "shower-head" },
   { key: "sunbeds",  label: "Sun beds available",         icon: "umbrella" },
+  { key: "windsurf", label: "Good for windsurfing",        icon: "wind" },
+  { key: "kitesurf", label: "Good for kite surfing",       icon: "triangle" },
+  { key: "noLifeguard", label: "No lifeguard",             icon: "eye-off" },
 ];
 ```
 
 This array is the **single source of truth** for which criteria exist. `app.js` renders the checkbox list, table columns, and recommendation tags entirely by iterating over `CRITERIA` — it never hardcodes a criterion name. This is what makes adding/removing a criterion a data-only change (see the [guide](#guide-adding-a-new-criterion) below).
+
+> Note on icons: `kitesurf` uses the `triangle` Lucide icon rather than a literal kite shape — `lucide-static` has no `kite` icon (verified against the CDN), so `triangle` was picked as the closest visual stand-in for a kite-sports symbol.
 
 #### `BEACHES: Beach[]`
 
@@ -154,6 +164,9 @@ type Beach = {
   kids: boolean;
   showers: boolean;
   sunbeds: boolean;
+  windsurf: boolean;
+  kitesurf: boolean;
+  noLifeguard: boolean;
   blurb: string;         // 1–2 sentence description, shown on map popups & recommendation cards
   naverUrl: string;      // full https://map.naver.com/p/search/<percent-encoded Korean name> URL
   sourceUrl: string;      // citation URL for where the facts/coordinates came from
@@ -191,7 +204,7 @@ Single IIFE (`(function () { "use strict"; ... })()`), no globals leaked except 
 | **Map** (`buildPopupHtml`, `createMarkers`, `updateMapMarkers`) | Initializes MapLibre GL JS, creates one DOM marker per beach colored by `REGION_COLORS[beach.region]`, shows/hides markers to match the active filter set, and calls `map.fitBounds(...)` when the visible set changes |
 | **Table** (`shortLabel`, `setSort`, `sortValue`, `renderTable`) | Renders `<thead>`/`<tbody>` dynamically from `CRITERIA`, implements click-to-sort with `aria-sort`, computes the "Match" column |
 | **Recommendations** (`renderRecommendations`) | Scores every beach in the active region pool by count of matched *selected* criteria (or all 9 criteria for "well-roundedness" when nothing is checked), returns the top 3 |
-| **Summary** (`renderSummary`) | Updates the "`N` of 17 beaches match your filters" sidebar text |
+| **Summary** (`renderSummary`) | Updates the "`N` of 26 beaches match your filters" sidebar text |
 | **`update()`** | The single function that re-renders everything (table + map + recommendations + summary) after any state change — called once on load and once per filter change |
 
 **Key implementation details:**
@@ -244,7 +257,7 @@ Responsive breakpoint: **900px** — below this, the sidebar becomes a slide-in 
    - `name` / `nameKr` — English and Korean display names.
    - `region` — must be exactly one of `"North" | "East" | "South" | "West"` (case-sensitive, matches `REGIONS` in the same file).
    - `lat` / `lng` — decimal degrees (WGS84). Get these from Google Maps ("right-click → What's here?") or Naver Map itself (see below).
-   - One boolean per entry in `CRITERIA` (currently: `sand`, `photos`, `snorkel`, `surf`, `cafes`, `parking`, `kids`, `showers`, `sunbeds`). **Every key in `CRITERIA` must be present** — the app does not defensively handle missing keys, and an undefined boolean will render as unchecked/`false`-like everywhere.
+   - One boolean per entry in `CRITERIA` (currently: `sand`, `photos`, `snorkel`, `surf`, `cafes`, `parking`, `kids`, `showers`, `sunbeds`, `windsurf`, `kitesurf`, `noLifeguard`). **Every key in `CRITERIA` must be present** — the app does not defensively handle missing keys, and an undefined boolean will render as unchecked/`false`-like everywhere.
    - `blurb` — one or two sentences, no HTML (it's inserted via `escapeHtml`-safe rendering, but keep it plain text).
    - `naverUrl` — see below.
    - `sourceUrl` — the URL of whatever page you used to verify the beach's facts (Visit Jeju, VisitKorea, a travel blog, etc.). This keeps the dataset auditable.
@@ -275,7 +288,7 @@ Some coastline spots (tide pools, tidal flats, small coves) aren't registered as
 
 Because `app.js` renders checkboxes, table columns, and recommendation tags purely by iterating `CRITERIA`, adding a criterion is almost entirely a `data.js` change.
 
-1. **Pick a `key`.** Short, camelCase, and not already used (`sand`, `photos`, `snorkel`, `surf`, `cafes`, `parking`, `kids`, `showers`, `sunbeds` are taken).
+1. **Pick a `key`.** Short, camelCase, and not already used (`sand`, `photos`, `snorkel`, `surf`, `cafes`, `parking`, `kids`, `showers`, `sunbeds`, `windsurf`, `kitesurf`, `noLifeguard` are taken).
 2. **Pick a Lucide icon.** Browse [lucide.dev/icons](https://lucide.dev/icons) and copy the exact kebab-case slug shown under each icon (e.g. `tent`, `dog`, `sunrise`). Double-check the slug renders — a typo silently renders a blank icon instead of erroring.
 3. **Add an entry to `CRITERIA`** in `data.js`, in the position you want it to appear in the sidebar/table (order in the array = display order everywhere):
    ```js
@@ -314,6 +327,19 @@ No other file needs to change. If you're updating a fact, it's good practice to 
 1. Delete its entry from the `CRITERIA` array in `data.js`.
 2. Optionally (not required — unused keys are simply ignored) remove the corresponding field from every `BEACHES` object to keep the dataset tidy.
 3. Save and refresh — the checkbox, table column, and any references to it in recommendation tags disappear automatically.
+
+---
+
+## Research notes: lifeguard status corrections
+
+When the `noLifeguard` criterion was added, every beach's supervision status was independently re-verified against official Jeju/Seogwipo tourism sources rather than trusted blindly. This turned up a few corrections worth documenting so the dataset stays auditable:
+
+- **Hyeopjae, Hamdeok, and Woljeongri are official Jeju-designated beaches with seasonal lifeguards.** All three are correctly `noLifeguard: false`, even though some informal write-ups group them with "quiet, unsupervised" spots.
+- **Sehwa, Sagye (Yongmeori Coast), Gwangchigi, and Sinsan are genuinely not officially designated/supervised** and are correctly `noLifeguard: true`.
+- **Panpo Port and Udo's Seobin Baeksa Beach (Hongjodangdae) both have seasonal lifeguards** despite being sourced from research on "unsupervised/hidden" spots — both are set to `noLifeguard: false`, with the nuance called out in their `blurb`.
+- **Hwangwooji Coast (황우지해안) has been closed to public entry since July 2023** due to rockfall risk. Its `snorkel` field is set to `false` to reflect the current closure rather than its historical use — this is a live-access warning, not a description of the spot's underlying quality.
+
+If you're re-verifying or contesting any of these, please cite an official source (Visit Jeju, a local government notice, or a recent on-the-ground report) via the "Suggest an edit" flow below.
 
 ---
 
