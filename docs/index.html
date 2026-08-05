@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,500&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
 
 <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@latest/dist/maplibre-gl.css" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@latest/dist/maplibre-gl.js"></script>
@@ -32,50 +33,50 @@
 
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <svg class="logo" viewBox="0 0 32 32" fill="none" aria-label="Jeju Beach Finder logo">
+      <svg class="logo" viewBox="0 0 32 32" fill="none" aria-label="Jeju Beach Finder logo" data-i18n-aria-label="brand.logoLabel">
         <rect width="32" height="32" rx="8" fill="var(--color-primary)"/>
         <path d="M4 19.5c2.5 0 3.5-2 6-2s3.5 2 6 2 3.5-2 6-2 3.5 2 6 2" stroke="var(--color-surface)" stroke-width="2.3" fill="none" stroke-linecap="round"/>
         <path d="M4 24.5c2.5 0 3.5-2 6-2s3.5 2 6 2 3.5-2 6-2 3.5 2 6 2" stroke="var(--color-surface)" stroke-width="2.3" fill="none" stroke-linecap="round" opacity=".55"/>
         <circle cx="22.5" cy="9" r="3.2" fill="var(--color-gold)"/>
       </svg>
       <div>
-        <p class="brand-title">Jeju Beach Finder</p>
-        <p class="brand-sub">26 spots, one decision</p>
+        <p class="brand-title" data-i18n="brand.title">Jeju Beach Finder</p>
+        <p class="brand-sub" data-i18n="brand.subtitle">29 spots, one decision</p>
       </div>
-      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode"></button>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" data-testid="button-toggle-theme"></button>
     </div>
 
     <div class="sidebar-scroll">
       <section class="filter-group">
-        <h2 class="filter-title">Coast</h2>
-        <div class="radio-row" role="radiogroup" aria-label="Coast region">
+        <h2 class="filter-title" data-i18n="filters.coast">Coast</h2>
+        <div class="radio-row" role="radiogroup" aria-label="Coast region" data-i18n-aria-label="filters.coastRegion">
           <label class="radio-chip">
             <input type="radio" name="region" value="All" checked data-testid="radio-region-all" />
-            <span>All coasts</span>
+            <span data-i18n="regions.All">All coasts</span>
           </label>
           <label class="radio-chip">
             <input type="radio" name="region" value="North" data-testid="radio-region-north" />
-            <span>North</span>
+            <span data-i18n="regions.North">North</span>
           </label>
           <label class="radio-chip">
             <input type="radio" name="region" value="East" data-testid="radio-region-east" />
-            <span>East</span>
+            <span data-i18n="regions.East">East</span>
           </label>
           <label class="radio-chip">
             <input type="radio" name="region" value="South" data-testid="radio-region-south" />
-            <span>South</span>
+            <span data-i18n="regions.South">South</span>
           </label>
           <label class="radio-chip">
             <input type="radio" name="region" value="West" data-testid="radio-region-west" />
-            <span>West</span>
+            <span data-i18n="regions.West">West</span>
           </label>
         </div>
       </section>
 
       <section class="filter-group">
         <div class="filter-title-row">
-          <h2 class="filter-title">Must have</h2>
-          <button type="button" class="link-btn" id="resetBtn" data-testid="button-reset-filters">Reset</button>
+          <h2 class="filter-title" data-i18n="filters.mustHave">Must have</h2>
+          <button type="button" class="link-btn" id="resetBtn" data-testid="button-reset-filters" data-i18n="filters.reset">Reset</button>
         </div>
         <div class="checkbox-list" id="criteriaList"></div>
       </section>
@@ -85,21 +86,32 @@
 
     <a class="suggest-edit-btn" id="suggestEditBtn" href="https://github.com/AntoineChalons/jeju-beach-finder/issues/new" target="_blank" rel="noopener" data-testid="link-suggest-edit">
       <i data-lucide="pencil-line"></i>
-      Suggest an edit
+      <span data-i18n="links.suggestEdit">Suggest an edit</span>
     </a>
 
-    <div class="sidebar-footnote">
-      Beach names link to <span>Naver Map</span> in a new tab. Data researched from Visit&nbsp;Jeju, VisitKorea &amp; local guides — see sources in each map popup.
-    </div>
+    <div class="sidebar-footnote" data-i18n="footnote">Beach names open Naver Map in a new tab. Sources appear in each map popup.</div>
   </aside>
 
   <header class="header">
-    <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle filters" data-testid="button-toggle-sidebar">
+    <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle filters" data-i18n-aria-label="filters.toggle" data-testid="button-toggle-sidebar">
       <i data-lucide="sliders-horizontal"></i>
     </button>
-    <div>
-      <h1 class="page-title">Compare, map and choose your Jeju beach</h1>
-      <p class="page-sub">Pick a coast and the features you care about — the map, recommendations and table update together.</p>
+    <div class="header-copy">
+      <h1 class="page-title" data-i18n="page.title">Compare, map and choose your Jeju beach</h1>
+      <p class="page-sub" data-i18n="page.subtitle">Pick a coast and the features you care about — the map, recommendations and table update together.</p>
+    </div>
+    <div class="language-picker">
+      <button type="button" class="language-toggle" id="languageToggle" aria-expanded="false" aria-controls="languageMenu" aria-label="Choose language" data-testid="button-toggle-language">
+        <img class="language-icon" width="20" height="20" alt="" aria-hidden="true" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='12' cy='12' r='9' stroke='%230E7C86' stroke-width='1.8'/%3E%3Cpath d='M3 12h18M12 3c2.3 2.3 3.5 5.3 3.5 9S14.3 18.7 12 21M12 3C9.7 5.3 8.5 8.3 8.5 12s1.2 6.7 3.5 9' stroke='%230E7C86' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+        <span class="language-code" id="languageCode">EN</span>
+        <i data-lucide="chevron-down" aria-hidden="true"></i>
+      </button>
+      <div class="language-menu" id="languageMenu" hidden role="group" aria-label="Choose language">
+        <button type="button" data-language="en" lang="en" data-testid="button-language-en"><span class="language-option-code">EN</span><span>English</span></button>
+        <button type="button" data-language="zh-CN" lang="zh-CN" data-testid="button-language-zh"><span class="language-option-code">简</span><span>简体中文</span></button>
+        <button type="button" data-language="ja" lang="ja" data-testid="button-language-ja"><span class="language-option-code">日</span><span>日本語</span></button>
+        <button type="button" data-language="ko" lang="ko" data-testid="button-language-ko"><span class="language-option-code">한</span><span>한국어</span></button>
+      </div>
     </div>
   </header>
 
@@ -108,7 +120,7 @@
     <section class="panel recommend-panel" aria-labelledby="recommendHeading">
       <div class="panel-head">
         <div>
-          <h2 id="recommendHeading" class="panel-title"><i data-lucide="sparkles"></i> Recommended for you</h2>
+          <h2 id="recommendHeading" class="panel-title"><i data-lucide="sparkles"></i><span data-i18n="recommendations.title">Recommended for you</span></h2>
           <p class="panel-sub" id="recommendSub">Ranked by how well each beach matches your selected criteria.</p>
         </div>
       </div>
@@ -118,13 +130,13 @@
     <section class="panel map-panel" aria-labelledby="mapHeading">
       <div class="panel-head">
         <div>
-          <h2 id="mapHeading" class="panel-title"><i data-lucide="map"></i> Map</h2>
-          <p class="panel-sub">Markers show only beaches matching your filters. Click a name to open it on Naver Map.</p>
+          <h2 id="mapHeading" class="panel-title"><i data-lucide="map"></i><span data-i18n="map.title">Map</span></h2>
+          <p class="panel-sub" data-i18n="map.subtitle">Markers show only beaches matching your filters. Click a name to open it on Naver Map.</p>
         </div>
         <div class="map-head-actions">
           <div class="legend" id="mapLegend"></div>
           <a class="tide-weather-link" href="https://www.badatime.com/67/tide" target="_blank" rel="noopener" data-testid="link-tide-weather">
-            <i data-lucide="cloud-sun"></i> Tide &amp; weather forecast
+            <i data-lucide="cloud-sun"></i><span data-i18n="links.tideWeather">Tide &amp; weather forecast</span>
           </a>
         </div>
       </div>
@@ -132,8 +144,8 @@
         <div id="map" data-testid="map-beaches"></div>
         <div class="map-empty" id="mapEmpty" hidden>
           <i data-lucide="map-pin-off"></i>
-          <p>No beach matches every filter you've selected.</p>
-          <button type="button" class="link-btn" id="mapEmptyReset">Clear filters</button>
+          <p data-i18n="map.empty">No beach matches every filter you've selected.</p>
+          <button type="button" class="link-btn" id="mapEmptyReset" data-i18n="filters.clear">Clear filters</button>
         </div>
       </div>
     </section>
@@ -141,8 +153,8 @@
     <section class="panel table-panel" aria-labelledby="tableHeading">
       <div class="panel-head">
         <div>
-          <h2 id="tableHeading" class="panel-title"><i data-lucide="table-2"></i> Compare all beaches</h2>
-          <p class="panel-sub">Click any column header to sort. Click a beach name to open it on Naver Map.</p>
+          <h2 id="tableHeading" class="panel-title"><i data-lucide="table-2"></i><span data-i18n="table.title">Compare all beaches</span></h2>
+          <p class="panel-sub" data-i18n="table.subtitle">Click any column header to sort. Click a beach name to open it on Naver Map.</p>
         </div>
       </div>
       <div class="table-scroll">
@@ -153,13 +165,14 @@
           <tbody id="tableBody"></tbody>
         </table>
       </div>
-      <p class="table-empty" id="tableEmpty" hidden>No beaches match every filter you've selected. Try unchecking one.</p>
+      <p class="table-empty" id="tableEmpty" hidden data-i18n="table.empty">No beaches match every filter you've selected. Try unchecking one.</p>
     </section>
 
   </main>
 </div>
 
 <script src="data.js"></script>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 <script data-pplx-inline-edit>
 (function () {

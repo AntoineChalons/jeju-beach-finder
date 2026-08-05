@@ -62,7 +62,7 @@ A sortable comparison dashboard, interactive map, and recommendation engine for 
 | Map | [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) via jsDelivr CDN | Open-source Mapbox GL fork, free, no API key |
 | Map tiles | [OpenFreeMap](https://openfreemap.org/) (Positron style) | Free vector tiles, no API key, no usage cap |
 | Icons | [Lucide](https://lucide.dev/) via unpkg CDN | Consistent, tree-shakeable icon set, loaded as a UMD bundle |
-| Fonts | Cabinet Grotesk (display) + Satoshi (body) via [Fontshare](https://www.fontshare.com/) | Distinctive, license-friendly type pairing |
+| Fonts | Cabinet Grotesk + Satoshi via [Fontshare](https://www.fontshare.com/), Noto Sans CJK via Google Fonts | Distinctive Latin UI type plus dependable Chinese, Japanese and Korean coverage |
 | Tide/weather data | [badatime.com](https://www.badatime.com/67/tide) (republishes [KHOA](https://www.khoa.go.kr/swtc/main.do) tide predictions + KMA wind/wave forecasts) | One combined, free, no-signup page covering both tide times and marine weather for Jeju |
 
 No `package.json`, no `node_modules`, no bundler. Open `index.html` in a browser (or serve the folder statically) and it runs.
@@ -76,11 +76,12 @@ No `package.json`, no `node_modules`, no bundler. Open `index.html` in a browser
 ├── index.html   # Markup: sidebar filters, header, 3 main panels
 ├── style.css    # Design tokens (CSS custom properties) + all styling
 ├── data.js      # REGIONS, CRITERIA, and the BEACHES array (the dataset)
+├── i18n.js      # English, Simplified Chinese, Japanese, Korean UI + beach translations
 ├── app.js       # All application logic (filtering, map, table, recommendations)
 └── README.md    # This file
 ```
 
-There is a deliberate one-way data flow: `data.js` defines *what exists*, `app.js` defines *how it's displayed and filtered*, `index.html`/`style.css` define *where and how it looks*. You should almost never need to touch `app.js` to update beach data or add a beach — only to change *behavior*.
+There is a deliberate one-way data flow: `data.js` defines *what exists*, `i18n.js` defines *how it is translated*, `app.js` defines *how it's displayed and filtered*, and `index.html`/`style.css` define *where and how it looks*. You should almost never need to touch `app.js` to update beach data or add a beach — only to change *behavior*.
 
 ---
 
@@ -197,14 +198,16 @@ Single IIFE (`(function () { "use strict"; ... })()`), no globals leaked except 
 
 | Section | Responsibility |
 |---|---|
+| **Localization** | Detects the browser’s preferred language, applies URL overrides, updates document metadata and resolves translated UI/Beach content |
 | **Theme** | Reads `prefers-color-scheme`, toggles `data-theme` attribute on `<html>`, re-renders the sun/moon icon |
+| **Language menu** | Opens the globe-image selector, switches between English, Simplified Chinese, Japanese and Korean, and writes a shareable `?lang=<locale>` override |
 | **Mobile sidebar toggle** | Opens/closes the filter drawer on narrow viewports, closes on outside click |
 | **Filter state** (`selectedCriteriaKeys`, `matchesFilters`, `matchCount`, `regionMatches`) | Pure functions computing which beaches currently match the active region + checkbox selection |
 | **Filter wiring** | Attaches `change` listeners to every checkbox/radio; calls `update()` on any change; `resetFilters()` clears everything |
 | **Map** (`buildPopupHtml`, `createMarkers`, `updateMapMarkers`) | Initializes MapLibre GL JS, creates one DOM marker per beach colored by `REGION_COLORS[beach.region]`, shows/hides markers to match the active filter set, and calls `map.fitBounds(...)` when the visible set changes |
-| **Table** (`shortLabel`, `setSort`, `sortValue`, `renderTable`) | Renders `<thead>`/`<tbody>` dynamically from `CRITERIA`, implements click-to-sort with `aria-sort`, computes the "Match" column |
-| **Recommendations** (`renderRecommendations`) | Scores every beach in the active region pool by count of matched *selected* criteria (or all 9 criteria for "well-roundedness" when nothing is checked), returns the top 3 |
-| **Summary** (`renderSummary`) | Updates the "`N` of 26 beaches match your filters" sidebar text |
+| **Table** (`renderTableHeader`, `setSort`, `sortValue`, `renderTable`) | Renders `<thead>`/`<tbody>` dynamically from `CRITERIA`, implements keyboard/click sorting with `aria-sort`, computes the "Match" column |
+| **Recommendations** (`renderRecommendations`) | Scores every beach in the active region pool by count of matched *selected* criteria (or all 12 criteria for "well-roundedness" when nothing is checked), returns the top 3 |
+| **Summary** (`renderSummary`) | Updates the localized matching-beaches sidebar text |
 | **`update()`** | The single function that re-renders everything (table + map + recommendations + summary) after any state change — called once on load and once per filter change |
 
 **Key implementation details:**
@@ -216,12 +219,22 @@ Single IIFE (`(function () { "use strict"; ... })()`), no globals leaked except 
 
 ---
 
+### `i18n.js` — translations and locale behavior
+
+`APP_TRANSLATIONS` contains all user-facing interface copy for English (`en`), Simplified Chinese (`zh-CN`), Japanese (`ja`), and Korean (`ko`). `BEACH_TRANSLATIONS` contains the localized display names and descriptions for every beach.
+
+On first visit, `app.js` chooses the first compatible value from `navigator.languages` (falling back to `navigator.language`). It detects the browser language only, not a visitor’s precise location or IP address. The header globe image opens a manual selector; choosing a language adds a shareable `?lang=en`, `?lang=zh-CN`, `?lang=ja`, or `?lang=ko` override to the URL. No cookies, analytics, or browser storage are used.
+
+When adding a beach, add its three non-English `{ name, blurb }` entries to `BEACH_TRANSLATIONS` using the same `id` as `data.js`. A validation check should ensure every beach has all three translated entries.
+
+---
+
 ### `index.html` — markup
 
 Single page. Notable regions:
 
 - `<aside class="sidebar">` — brand header, theme toggle, region radios (hand-written, since there are always exactly 4), the dynamically-populated `#criteriaList`, results summary, the "Suggest an edit" link (`#suggestEditBtn`), and the footnote.
-- `<header class="header">` — mobile drawer toggle + page title.
+- `<header class="header">` — mobile drawer toggle, page title and top-right globe-image language selector.
 - `<main class="main">` — three `<section class="panel">` blocks in order: recommendations, map, table. Table `<thead>`/`<tbody>` are empty shells (`#tableHeadRow`, `#tableBody`) populated by `app.js`.
 
 Every interactive/dynamic element carries a `data-testid` attribute for QA/automation purposes (e.g. `data-testid="checkbox-surf"`, `data-testid="link-suggest-edit"`).

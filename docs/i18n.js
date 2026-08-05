@@ -1,0 +1,388 @@
+/* Global translations for the static dashboard. Keep place names, UI text, and
+ * descriptions here so adding a locale never changes the core beach data. */
+var APP_TRANSLATIONS = {
+  en: {
+    meta: {
+      title: "Jeju Beach Finder — Compare & Choose Your Beach",
+      description: "Sortable comparison dashboard, interactive map and recommendation engine for choosing a beach on Jeju Island.",
+    },
+    brand: { title: "Jeju Beach Finder", subtitle: "29 spots, one decision", logoLabel: "Jeju Beach Finder logo" },
+    language: { choose: "Choose language", current: "Language: {language}" },
+    theme: { toLight: "Switch to light mode", toDark: "Switch to dark mode" },
+    filters: {
+      coast: "Coast", coastRegion: "Coast region", mustHave: "Must have", reset: "Reset",
+      clear: "Clear filters", toggle: "Toggle filters",
+    },
+    regions: { All: "All coasts", North: "North", East: "East", South: "South", West: "West" },
+    page: {
+      title: "Compare, map and choose your Jeju beach",
+      subtitle: "Pick a coast and the features you care about — the map, recommendations and table update together.",
+    },
+    recommendations: {
+      title: "Recommended for you",
+      selected: "Ranked by how many of your {count} selected criteria each beach matches{scope}",
+      none: "No criteria selected yet — showing the most well-rounded beaches{scope}",
+      scopeRegion: " on the {region} coast.",
+      scopeAll: " island-wide.",
+      empty: "No beaches on this coast yet — try \"All coasts\".",
+      score: "{score}/{total} match",
+    },
+    map: {
+      title: "Map",
+      subtitle: "Markers show only beaches matching your filters. Click a name to open it on Naver Map.",
+      empty: "No beach matches every filter you've selected.",
+      viewNaver: "View on Naver Map",
+      source: "Source:",
+      reference: "reference",
+    },
+    table: {
+      title: "Compare all beaches",
+      subtitle: "Click any column header to sort. Click a beach name to open it on Naver Map.",
+      empty: "No beaches match every filter you've selected. Try unchecking one.",
+      beach: "Beach", coast: "Coast", match: "Match",
+    },
+    links: { suggestEdit: "Suggest an edit", tideWeather: "Tide & weather forecast" },
+    footnote: "Beach names open Naver Map in a new tab. Sources appear in each map popup.",
+    summary: {
+      all: "{count} of {total} beaches match your filters",
+      region: "{count} of {total} beaches match your filters on the {region} coast",
+    },
+    coastName: "{region} coast",
+    criteria: {
+      sand: "Sand", photos: "Good for photos", snorkel: "Good for snorkeling", surf: "Surfing",
+      cafes: "Cafes nearby", parking: "Free parking nearby", kids: "Easy for young children",
+      showers: "Free public showers", sunbeds: "Sun beds available", windsurf: "Good for windsurfing",
+      kitesurf: "Good for kite surfing", noLifeguard: "No lifeguard",
+    },
+    criteriaShort: {
+      sand: "Sand", photos: "Photos", snorkel: "Snorkel", surf: "Surf", cafes: "Cafes",
+      parking: "Parking", kids: "Kids", showers: "Showers", sunbeds: "Sun beds",
+      windsurf: "Windsurf", kitesurf: "Kitesurf", noLifeguard: "No lifeguard",
+    },
+  },
+  "zh-CN": {
+    meta: {
+      title: "济州海滩指南 — 比较并选择海滩",
+      description: "用于选择济州岛海滩的比较面板、互动地图和推荐工具。",
+    },
+    brand: { title: "济州海滩指南", subtitle: "29 处地点，轻松决定", logoLabel: "济州海滩指南标志" },
+    language: { choose: "选择语言", current: "当前语言：{language}" },
+    theme: { toLight: "切换至浅色模式", toDark: "切换至深色模式" },
+    filters: {
+      coast: "海岸", coastRegion: "海岸区域", mustHave: "必备条件", reset: "重置",
+      clear: "清除筛选", toggle: "显示或隐藏筛选条件",
+    },
+    regions: { All: "全部海岸", North: "北部", East: "东部", South: "南部", West: "西部" },
+    page: {
+      title: "比较、查看地图并选择济州海滩",
+      subtitle: "选择海岸和在意的条件，地图、推荐和表格会同步更新。",
+    },
+    recommendations: {
+      title: "为您推荐",
+      selected: "按每处海滩符合您所选 {count} 项条件的数量排序{scope}",
+      none: "尚未选择条件，显示条件最全面的海滩{scope}",
+      scopeRegion: "，范围为{region}海岸。",
+      scopeAll: "，范围为全岛。",
+      empty: "该海岸暂时没有海滩，请尝试“全部海岸”。",
+      score: "{score}/{total} 项匹配",
+    },
+    map: {
+      title: "地图",
+      subtitle: "标记只显示符合筛选条件的海滩。点击名称可在 Naver Map 中打开。",
+      empty: "没有海滩符合您选择的所有条件。",
+      viewNaver: "在 Naver Map 中查看",
+      source: "来源：",
+      reference: "参考资料",
+    },
+    table: {
+      title: "比较所有海滩",
+      subtitle: "点击任一列表标题可排序。点击海滩名称可在 Naver Map 中打开。",
+      empty: "没有海滩符合您选择的所有条件。请取消勾选一项再试。",
+      beach: "海滩", coast: "海岸", match: "匹配",
+    },
+    links: { suggestEdit: "建议修改", tideWeather: "潮汐和天气预报" },
+    footnote: "海滩名称会在新标签页中打开 Naver Map。各地图弹窗内显示资料来源。",
+    summary: {
+      all: "{total} 处海滩中有 {count} 处符合您的筛选条件",
+      region: "{region}海岸共有 {total} 处海滩，其中 {count} 处符合您的筛选条件",
+    },
+    coastName: "{region}海岸",
+    criteria: {
+      sand: "沙滩", photos: "适合拍照", snorkel: "适合浮潜", surf: "适合冲浪",
+      cafes: "附近有咖啡馆", parking: "附近免费停车", kids: "适合幼儿",
+      showers: "免费公共淋浴", sunbeds: "提供躺椅", windsurf: "适合帆板",
+      kitesurf: "适合风筝冲浪", noLifeguard: "无救生员",
+    },
+    criteriaShort: {
+      sand: "沙滩", photos: "拍照", snorkel: "浮潜", surf: "冲浪", cafes: "咖啡馆",
+      parking: "停车", kids: "亲子", showers: "淋浴", sunbeds: "躺椅",
+      windsurf: "帆板", kitesurf: "风筝冲浪", noLifeguard: "无救生员",
+    },
+  },
+  ja: {
+    meta: {
+      title: "済州ビーチファインダー — 比較して選ぶ",
+      description: "済州島のビーチを選ぶための比較ダッシュボード、インタラクティブ地図、推薦ツール。",
+    },
+    brand: { title: "済州ビーチファインダー", subtitle: "29スポット、迷わない選択", logoLabel: "済州ビーチファインダーのロゴ" },
+    language: { choose: "言語を選択", current: "現在の言語：{language}" },
+    theme: { toLight: "ライトモードに切り替え", toDark: "ダークモードに切り替え" },
+    filters: {
+      coast: "海岸", coastRegion: "海岸エリア", mustHave: "必須条件", reset: "リセット",
+      clear: "条件をクリア", toggle: "フィルターを表示・非表示",
+    },
+    regions: { All: "すべての海岸", North: "北部", East: "東部", South: "南部", West: "西部" },
+    page: {
+      title: "比較、地図、済州ビーチ選び",
+      subtitle: "海岸と重視する条件を選ぶと、地図・おすすめ・一覧が同時に更新されます。",
+    },
+    recommendations: {
+      title: "あなたへのおすすめ",
+      selected: "選択した {count} 条件に一致する数で並べ替えています{scope}",
+      none: "条件は未選択です。バランスのよいビーチを表示しています{scope}",
+      scopeRegion: "。対象は{region}海岸です。",
+      scopeAll: "。対象は島全体です。",
+      empty: "この海岸にはまだビーチがありません。「すべての海岸」を試してください。",
+      score: "{score}/{total} 一致",
+    },
+    map: {
+      title: "地図",
+      subtitle: "マーカーはフィルターに一致するビーチだけを表示します。名前をクリックすると Naver Map で開きます。",
+      empty: "選択したすべての条件に一致するビーチはありません。",
+      viewNaver: "Naver Map で見る",
+      source: "出典：",
+      reference: "参照",
+    },
+    table: {
+      title: "すべてのビーチを比較",
+      subtitle: "列見出しをクリックして並べ替えます。ビーチ名をクリックすると Naver Map で開きます。",
+      empty: "選択したすべての条件に一致するビーチはありません。条件を1つ外してみてください。",
+      beach: "ビーチ", coast: "海岸", match: "一致",
+    },
+    links: { suggestEdit: "編集を提案", tideWeather: "潮汐・天気予報" },
+    footnote: "ビーチ名は新しいタブで Naver Map を開きます。情報源は各地図ポップアップに表示されます。",
+    summary: {
+      all: "{total}か所中 {count}か所がフィルターに一致",
+      region: "{region}海岸では {total}か所中 {count}か所がフィルターに一致",
+    },
+    coastName: "{region}海岸",
+    criteria: {
+      sand: "砂浜", photos: "写真向き", snorkel: "シュノーケリング向き", surf: "サーフィン向き",
+      cafes: "近くにカフェ", parking: "近くに無料駐車場", kids: "小さな子ども向き",
+      showers: "無料公共シャワー", sunbeds: "サンベッドあり", windsurf: "ウインドサーフィン向き",
+      kitesurf: "カイトサーフィン向き", noLifeguard: "監視員なし",
+    },
+    criteriaShort: {
+      sand: "砂浜", photos: "写真", snorkel: "シュノーケル", surf: "サーフ", cafes: "カフェ",
+      parking: "駐車場", kids: "子ども", showers: "シャワー", sunbeds: "サンベッド",
+      windsurf: "ウインド", kitesurf: "カイト", noLifeguard: "監視員なし",
+    },
+  },
+  ko: {
+    meta: {
+      title: "제주 해변 찾기 — 비교하고 선택하세요",
+      description: "제주 해변 선택을 위한 비교 대시보드, 인터랙티브 지도, 추천 도구입니다.",
+    },
+    brand: { title: "제주 해변 찾기", subtitle: "29곳, 한 번에 결정", logoLabel: "제주 해변 찾기 로고" },
+    language: { choose: "언어 선택", current: "현재 언어: {language}" },
+    theme: { toLight: "라이트 모드로 전환", toDark: "다크 모드로 전환" },
+    filters: {
+      coast: "해안", coastRegion: "해안 지역", mustHave: "필수 조건", reset: "초기화",
+      clear: "필터 지우기", toggle: "필터 열기 또는 닫기",
+    },
+    regions: { All: "모든 해안", North: "북부", East: "동부", South: "남부", West: "서부" },
+    page: {
+      title: "비교하고 지도에서 제주 해변을 고르세요",
+      subtitle: "해안과 원하는 조건을 고르면 지도, 추천, 표가 함께 업데이트됩니다.",
+    },
+    recommendations: {
+      title: "맞춤 추천",
+      selected: "선택한 {count}개 조건에 맞는 수를 기준으로 정렬했습니다{scope}",
+      none: "아직 조건을 선택하지 않았습니다. 가장 균형 잡힌 해변을 보여드립니다{scope}",
+      scopeRegion: ". {region} 해안 기준입니다.",
+      scopeAll: ". 제주 전역 기준입니다.",
+      empty: "이 해안에는 아직 해변이 없습니다. “모든 해안”을 선택해 보세요.",
+      score: "{score}/{total} 조건 일치",
+    },
+    map: {
+      title: "지도",
+      subtitle: "마커는 선택한 필터에 맞는 해변만 표시합니다. 이름을 누르면 네이버 지도에서 열립니다.",
+      empty: "선택한 모든 필터에 맞는 해변이 없습니다.",
+      viewNaver: "네이버 지도에서 보기",
+      source: "출처:",
+      reference: "참고",
+    },
+    table: {
+      title: "모든 해변 비교",
+      subtitle: "열 제목을 누르면 정렬됩니다. 해변 이름을 누르면 네이버 지도에서 열립니다.",
+      empty: "선택한 모든 필터에 맞는 해변이 없습니다. 조건 하나를 해제해 보세요.",
+      beach: "해변", coast: "해안", match: "일치",
+    },
+    links: { suggestEdit: "수정 제안", tideWeather: "조석·날씨 예보" },
+    footnote: "해변 이름을 누르면 새 탭에서 네이버 지도가 열립니다. 각 지도 팝업에서 출처를 확인할 수 있습니다.",
+    summary: {
+      all: "총 {total}곳 중 {count}곳이 필터와 일치합니다",
+      region: "{region} 해안의 총 {total}곳 중 {count}곳이 필터와 일치합니다",
+    },
+    coastName: "{region} 해안",
+    criteria: {
+      sand: "모래 해변", photos: "사진 명소", snorkel: "스노클링 추천", surf: "서핑 가능",
+      cafes: "주변 카페", parking: "주변 무료 주차", kids: "어린아이와 쉬움",
+      showers: "무료 공용 샤워", sunbeds: "선베드 있음", windsurf: "윈드서핑 추천",
+      kitesurf: "카이트서핑 추천", noLifeguard: "안전요원 없음",
+    },
+    criteriaShort: {
+      sand: "모래", photos: "사진", snorkel: "스노클링", surf: "서핑", cafes: "카페",
+      parking: "주차", kids: "어린이", showers: "샤워", sunbeds: "선베드",
+      windsurf: "윈드서핑", kitesurf: "카이트", noLifeguard: "안전요원 없음",
+    },
+  },
+};
+
+var BEACH_TRANSLATIONS = {
+  hyeopjae: {
+    "zh-CN": { name: "协才海水浴场", blurb: "济州西海岸的明信片海滩，贝壳般洁白的沙滩、翡翠色浅水与夕阳中的飞扬岛相映。" },
+    ja: { name: "協才海水浴場", blurb: "貝殻のように白い砂、エメラルドの浅瀬、夕日の飛揚島がそろう済州西海岸の代表的なビーチ。" },
+    ko: { name: "협재해수욕장", blurb: "조개처럼 하얀 모래와 에메랄드빛 얕은 물, 해 질 무렵 비양도가 어우러지는 제주 서부의 대표 해변입니다." },
+  },
+  geumneung: {
+    "zh-CN": { name: "金陵翡翠园海水浴场", blurb: "协才海滩较安静的邻居，天然潮汐水池浅且安全，适合小朋友，也能看到飞扬岛。" },
+    ja: { name: "金陵ウットゥムウォン海水浴場", blurb: "協才の静かな双子のようなビーチ。浅い天然潮だまりは子どもにも安心で、飛揚島の景色も楽しめます。" },
+    ko: { name: "금능으뜸원해수욕장", blurb: "협재보다 한적한 이웃 해변입니다. 얕은 자연 조수 웅덩이가 아이들에게 안전하고 비양도도 보입니다." },
+  },
+  gwakji: {
+    "zh-CN": { name: "郭支果物海滩", blurb: "位于涯月的避风海滩，以露天淡水泉浴池和岛上数一数二的日落而闻名。" },
+    ja: { name: "郭支クァムル海岸", blurb: "涯月にある風を避けやすいビーチ。露天の真水の湧き水風呂と、島でも屈指の夕日で知られます。" },
+    ko: { name: "곽지과물해변", blurb: "애월의 아늑한 해변으로 노천 용천수 목욕탕과 제주에서도 손꼽히는 일몰로 유명합니다." },
+  },
+  ihotewoo: {
+    "zh-CN": { name: "梨湖木筏海滩", blurb: "距离机场约15分钟的城市海滩，以红白相间的马形灯塔和日落闻名。" },
+    ja: { name: "梨湖テウ海水浴場", blurb: "空港から約15分の街のビーチ。赤白の馬の形をした灯台と夕日で有名です。" },
+    ko: { name: "이호테우해변", blurb: "공항에서 약 15분 거리에 있는 도심 해변으로, 빨강·하양 말 등대와 일몰로 유명합니다." },
+  },
+  samyang: {
+    "zh-CN": { name: "三阳海水浴场", blurb: "位于城市边缘的低调黑色火山沙滩，以热沙浴体验而知名。" },
+    ja: { name: "三陽海水浴場", blurb: "市街地の端にある静かな黒い火山砂のビーチ。温かい砂浴びで知られます。" },
+    ko: { name: "삼양해수욕장", blurb: "도시 끝자락의 조용한 검은 화산 모래 해변으로, 따뜻한 모래찜질로 알려져 있습니다." },
+  },
+  hamdeok: {
+    "zh-CN": { name: "咸德西牛峰海滩", blurb: "济州最适合家庭的大海滩之一，拥有碧绿浅水、云桥和成排咖啡馆。" },
+    ja: { name: "咸徳西牛峰海水浴場", blurb: "ターコイズの浅瀬、雲の橋、カフェの並びが魅力の、済州でも家族向きの大きなビーチです。" },
+    ko: { name: "함덕서우봉해변", blurb: "청록빛 얕은 바다, 구름다리, 카페 거리가 있는 제주 대표 가족 해변입니다." },
+  },
+  woljeongri: {
+    "zh-CN": { name: "月汀里海滩", blurb: "济州最具人气的拍照海滩，白沙弧线旁排列着咖啡馆，海水呈翡翠色。" },
+    ja: { name: "月汀里海岸", blurb: "カフェが並ぶ白砂の弧とエメラルドの海が魅力。済州でも特に写真映えするビーチです。" },
+    ko: { name: "월정리해변", blurb: "카페가 늘어선 하얀 모래사장과 에메랄드빛 바다로 유명한 제주 대표 포토 해변입니다." },
+  },
+  ojeoyeo: {
+    "zh-CN": { name: "奥杰奥礁岩", blurb: "行源海岸路外海的低潮礁岩，风力涡轮机相伴，适合日出和日落拍照、散步；不是有服务设施的游泳海滩。" },
+    ja: { name: "オジョヨ礁", blurb: "行源の海岸道路沖にある干潮時の岩礁。風力発電機を背景に日の出・夕日の写真や散歩を楽しめますが、設備のある遊泳ビーチではありません。" },
+    ko: { name: "오저여", blurb: "행원 해안도로 앞의 간조 암초입니다. 풍력발전기와 함께 일출·일몰 사진과 산책에 좋지만, 시설을 갖춘 수영 해변은 아닙니다." },
+  },
+  gimnyeong: {
+    "zh-CN": { name: "金宁城世基海滩", blurb: "钴蓝色小海湾，有露营地，也是东海岸轻松浮潜的好去处。相连的世基阿尔海湾有岩石和码头跳水点，仅建议涨潮时使用并留意安全旗。" },
+    ja: { name: "金寧ソンセギ海岸", blurb: "キャンプ場のあるコバルトブルーの入江で、東海岸の気軽なシュノーケリングに向きます。隣接するセギアル入江の岩・桟橋からの飛び込みは満潮時のみ、旗の案内に従ってください。" },
+    ko: { name: "김녕성세기해변", blurb: "캠핑장이 있는 코발트빛 만으로 동부 해안의 가벼운 스노클링 명소입니다. 인접한 세기알 만의 바위·부두 다이빙은 만조 때만 하고 안전 깃발을 확인하세요." },
+  },
+  sehwa: {
+    "zh-CN": { name: "世花海水浴场", blurb: "位于世花跳蚤市场旁的小型翡翠色海滩，附近有咖啡馆和知名拍照区。" },
+    ja: { name: "世花海水浴場", blurb: "世花フリーマーケットのそばにある小さなエメラルド色のビーチ。カフェと人気の撮影スポットがあります。" },
+    ko: { name: "세화해수욕장", blurb: "세화 벼룩시장 옆의 작은 에메랄드빛 해변으로, 카페와 잘 알려진 포토존이 있습니다." },
+  },
+  hado: {
+    "zh-CN": { name: "下道海水浴场", blurb: "安静宽阔的沙滩，海水清澈且较浅。夏季有安全人员，可浮潜、皮划艇和冲浪；公共停车场、洗手间和淋浴设施让它很适合家庭。" },
+    ja: { name: "下道海水浴場", blurb: "静かで幅の広い砂浜と透明で浅い海が特徴。季節の安全スタッフがいて、シュノーケリング、カヤック、サーフィンも可能。駐車場・トイレ・シャワーがあり家族連れにも便利です。" },
+    ko: { name: "하도해수욕장", blurb: "맑고 얕은 물의 조용하고 넓은 모래 해변입니다. 계절 안전요원이 있고 스노클링, 카약, 서핑을 즐길 수 있으며 공영 주차장·화장실·샤워장이 있어 가족 여행에 편합니다." },
+  },
+  sinyang: {
+    "zh-CN": { name: "新阳涉地可支海滩", blurb: "涉地可支岬角下方的浅湾，风较大，设有帆船和帆板学校，也是适合初学者的自由潜水地点。" },
+    ja: { name: "新陽・渉地可支海岸", blurb: "渉地可支岬の下にある浅く風のある入り江。ヨット・ウインドサーフィンのスクールがあり、初心者のフリーダイビングにも穏やかです。" },
+    ko: { name: "신양섭지코지해변", blurb: "섭지코지 아래의 얕고 바람 부는 만입니다. 요트·윈드서핑 학교가 있고 초보 프리다이빙에도 비교적 잔잔합니다." },
+  },
+  pyoseon: {
+    "zh-CN": { name: "表善海水浴场", blurb: "巨大的贝壳沙滩，涨潮时形成温暖、及膝深的泻湖，是岛上很适合幼儿的海滩。" },
+    ja: { name: "表善海水浴場", blurb: "広大な貝殻砂の干潟が満潮時には温かく膝ほどの深さのラグーンになり、島でも特に幼児向きです。" },
+    ko: { name: "표선해수욕장", blurb: "넓은 패사장으로, 만조 때 따뜻하고 무릎 깊이의 석호가 되어 제주에서 유아와 가기 좋은 해변입니다." },
+  },
+  namwonKeuneong: {
+    "zh-CN": { name: "南元大邕海岸", blurb: "悬崖顶海岸步道，有熔岩海蚀洞、约两公里观景点，以及韩国半岛形森林拍照点。步道设免费停车和洗手间，但不是游泳海滩。" },
+    ja: { name: "南元クヌン海岸", blurb: "溶岩の海食洞、約2kmの展望ポイント、朝鮮半島の形に見える森の撮影スポットがある断崖上の海岸遊歩道。無料駐車場とトイレはありますが、遊泳ビーチではありません。" },
+    ko: { name: "남원 큰엉해안", blurb: "용암 해식 동굴과 약 2km의 전망대, 한반도 모양 숲 포토존이 있는 절벽 위 해안길입니다. 무료 주차장과 화장실이 있지만 수영 해변은 아닙니다." },
+  },
+  jungmun: {
+    "zh-CN": { name: "中文穑达海滩", blurb: "济州的度假和冲浪海滩，拥有斑点四色沙、悬崖、海蚀洞，以及岛上最稳定的浪况。" },
+    ja: { name: "中文セクダル海水浴場", blurb: "まだらな四色の砂、断崖、海食洞がある済州のリゾート＆サーフビーチ。島でも安定した波が期待できます。" },
+    ko: { name: "중문색달해변", blurb: "점박이 네 가지 색 모래, 절벽과 해식 동굴이 있는 제주 대표 리조트·서핑 해변으로, 섬에서 가장 꾸준한 파도가 옵니다." },
+  },
+  hwasun: {
+    "zh-CN": { name: "和顺金色晚霞海滩", blurb: "山房山下方的南海岸深金色海滩，有天然泉水泳池，并可远望加波岛和马罗岛。" },
+    ja: { name: "和順クムノウル海水浴場", blurb: "山房山の下にある南海岸の深い金色のビーチ。自然の湧き水プールがあり、加波島と馬羅島を望めます。" },
+    ko: { name: "화순금모래해변", blurb: "산방산 아래의 짙은 금빛 남부 해안 해변입니다. 자연 용천수 수영장이 있고 가파도와 마라도가 보입니다." },
+  },
+  yerae: {
+    "zh-CN": { name: "猊来海滩（论只水）", blurb: "当地人常去的半淡水浴场，冰凉泉水注入围墙海水池。池内适合儿童，池外海况较粗糙。" },
+    ja: { name: "猊来海岸（ノンジンムル）", blurb: "冷たい湧き水が囲まれた海水プールに流れ込む、地元で親しまれる半淡水の水遊び場。プール内は子どもにも向きますが、外は荒れやすいです。" },
+    ko: { name: "예래해변(논짓물)", blurb: "차가운 용천수가 담장으로 둘러싸인 바닷물 웅덩이에 들어오는 지역 물놀이 장소입니다. 웅덩이 안은 아이와 가기 좋지만 바깥은 거칠 수 있습니다." },
+  },
+  sagye: {
+    "zh-CN": { name: "沙溪／龙头海岸", blurb: "济州极具雕塑感的海岸线，层叠砂岩悬崖如龙头，背后是山房山。" },
+    ja: { name: "沙渓／龍頭海岸", blurb: "龍の頭のように見える層状の砂岩崖と、その背後の山房山が印象的な済州屈指の造形的な海岸です。" },
+    ko: { name: "사계해변·용머리해안", blurb: "용의 머리처럼 보이는 층층이 쌓인 사암 절벽과 뒤편의 산방산이 어우러진 제주 대표 해안 풍경입니다." },
+  },
+  gwangchigi: {
+    "zh-CN": { name: "光峙岐海滩", blurb: "摄影爱好者的海滩，低潮时可见黑沙和绿色熔岩礁，日出时面向城山日出峰。" },
+    ja: { name: "光峙基海岸", blurb: "黒砂、干潮時の緑の溶岩礁、日の出の城山日出峰がそろう写真愛好家向けのビーチです。" },
+    ko: { name: "광치기해변", blurb: "검은 모래와 간조 때 드러나는 초록 용암 암초, 일출의 성산일출봉으로 유명한 사진 명소 해변입니다." },
+  },
+  sinsan: {
+    "zh-CN": { name: "新山海滩", blurb: "避开旅游主线的安静渔村海岸，有黑色玄武岩、日出景观和偶来小路3号线。" },
+    ja: { name: "新山海岸", blurb: "観光ルートから少し離れた静かな漁村の海岸。黒い玄武岩、日の出、済州オルレ3コースが魅力です。" },
+    ko: { name: "신산해변", blurb: "관광 동선에서 비켜난 조용한 어촌 해안으로, 검은 현무암과 일출, 올레 3코스를 만날 수 있습니다." },
+  },
+  jongdalri: {
+    "zh-CN": { name: "钟达里海滩", blurb: "济州风筝冲浪据点，城山日出峰下方有浅而避浪的泻湖。沙滩上设有岛上唯一 IKO 认证学校，但没有救生员。" },
+    ja: { name: "終達里海岸", blurb: "城山日出峰の下にある浅くうねりを避けやすいラグーンで、済州のカイトサーフィン拠点です。砂浜には島で唯一のIKO認定スクールがありますが、監視員はいません。" },
+    ko: { name: "종달리해변", blurb: "성산일출봉 아래의 얕고 너울을 피하기 좋은 석호로 제주 카이트서핑 거점입니다. 모래사장에 섬 유일의 IKO 인증 학교가 있지만 안전요원은 없습니다." },
+  },
+  hamo: {
+    "zh-CN": { name: "下摩海滩", blurb: "济州西南端已停止运营的游泳海滩，如今是风上运动点位。西北风时条件最佳，背后有向日葵田和山房山，前方没有救生员。" },
+    ja: { name: "下摹海岸", blurb: "済州南西端にある、営業を終えた遊泳ビーチから風のスポーツポイントへ変わった場所。北西風で最も良く、背後にはひまわり畑と山房山があります。監視員はいません。" },
+    ko: { name: "하모해변", blurb: "제주 남서쪽 끝의 폐장 해수욕장이 바람 스포츠 포인트로 바뀐 곳입니다. 북서풍에 가장 좋고 뒤로 해바라기밭과 산방산이 보이며 안전요원은 없습니다." },
+  },
+  panpoPort: {
+    "zh-CN": { name: "潘浦港", blurb: "西海岸著名浮潜点，透明渔港入水口有沙底，没有真正沙滩。涨潮时最佳，但海底会突然变深，需谨慎。" },
+    ja: { name: "板浦港", blurb: "ガラスのように澄んだ漁港の入り江と砂地が魅力の西海岸のシュノーケリング名所。砂浜はなく、満潮時が良い一方で海底が急に深くなる場所があります。" },
+    ko: { name: "판포포구", blurb: "유리처럼 맑은 어항 만과 모래 바닥이 있는 서부 스노클링 명소입니다. 모래 해변은 없고 만조 때 좋지만 바닥이 갑자기 깊어지는 곳이 있어 주의해야 합니다." },
+  },
+  tosanPort: {
+    "zh-CN": { name: "兔山港", blurb: "当地人才知道的玄武岩小海湾，可望汉拿山且人少。水深陡、无人看管，更适合自由潜水者而非家庭戏水。" },
+    ja: { name: "兎山港", blurb: "漢拏山を望む、混雑の少ない地元向けの玄武岩の入り江。深く急で監視もないため、家族の水遊びよりフリーダイバー向きです。" },
+    ko: { name: "토산포구", blurb: "한라산이 보이고 사람이 적은 현무암 만입니다. 깊고 급하며 관리 인력이 없어 가족 물놀이보다는 프리다이버에게 맞습니다." },
+  },
+  wollyeongPort: {
+    "zh-CN": { name: "月令港", blurb: "在济州野生仙人掌群落旁的玄武岩缝隙间浮潜，水质清澈、鱼群丰富，但完全没有监管，不要游得太远。" },
+    ja: { name: "月令港", blurb: "済州の野生サボテン群落のそば、玄武岩の指のような岩の間でシュノーケリングを楽しめます。透明度と魚影は魅力ですが無監視なので沖へ泳ぎ出ないでください。" },
+    ko: { name: "월령포구", blurb: "제주 야생 선인장 군락 옆 현무암 바위 사이에서 스노클링을 즐길 수 있습니다. 물이 맑고 물고기가 많지만 안전 관리가 없어 멀리 나가지 마세요." },
+  },
+  hwanguji: {
+    "zh-CN": { name: "黄牛地海岸", blurb: "外突岛下方的仙女塘岩池，是济州最常被拍摄的天然泳池之一。现在因落石风险被封锁，只能从观景台欣赏。" },
+    ja: { name: "黄牛地海岸", blurb: "孤立岩の下にある仙女湯の岩池は済州で最も撮影される天然プールの一つです。落石の危険で現在はロープ規制され、展望デッキからの観賞のみです。" },
+    ko: { name: "황우지해안", blurb: "외돌개 아래의 선녀탕 바위 웅덩이는 제주에서 가장 많이 촬영되는 천연 물놀이 명소 중 하나입니다. 낙석 위험으로 현재는 통제되어 전망대에서만 볼 수 있습니다." },
+  },
+  jaguri: {
+    "zh-CN": { name: "自久里海岸", blurb: "西归浦岩岸边免费的泉水浴池，水浅平静，有小鱼，适合儿童；需自备装备，也没有看管人员。" },
+    ja: { name: "チャグリ海岸", blurb: "西帰浦の岩場の海岸にある無料の湧き水プール。浅く穏やかで小魚もいて子ども向きですが、用具は持参で見守りスタッフはいません。" },
+    ko: { name: "자구리해안", blurb: "서귀포 바위 해안의 무료 용천수 물놀이장입니다. 얕고 잔잔하며 작은 물고기가 있어 아이와 가기 좋지만 장비를 챙겨야 하고 관리 인력은 없습니다." },
+  },
+  beophwanPort: {
+    "zh-CN": { name: "法还港", blurb: "偶来小路7号线上的海女海岸，有礁石遮蔽的浮潜点和供孩子玩水的浅泉水池，但官方明确提示无救生员且水流强。" },
+    ja: { name: "法還港", blurb: "済州オルレ7コースの海女文化が残る海岸。礁に守られたシュノーケリングと子ども向けの浅い湧き水プールがありますが、公式に監視員なし・強い流れが案内されています。" },
+    ko: { name: "법환포구", blurb: "올레 7코스의 해녀 해안으로, 암초가 막아 주는 스노클링과 아이를 위한 얕은 용천수 웅덩이가 있습니다. 다만 공식 안내대로 안전요원이 없고 조류가 강합니다." },
+  },
+  udoSeobinBaeksa: {
+    "zh-CN": { name: "牛岛西滨白沙海滩", blurb: "韩国唯一的球藻沙滩，是天然纪念物，白色珊瑚状颗粒与霓虹蓝绿海水相映。从城山乘船约15分钟可达；离岸不远处海底骤深。" },
+    ja: { name: "牛島・西浜白沙海水浴場", blurb: "韓国唯一の石灰藻ビーチで、白い珊瑚のような粒と鮮やかなターコイズの海が特徴の天然記念物です。城山からフェリーで約15分ですが、沖合ですぐに海底が深くなります。" },
+    ko: { name: "우도 서빈백사해수욕장", blurb: "우리나라 유일의 홍조단괴 해변으로, 산호처럼 하얀 알갱이와 선명한 청록빛 바다가 어우러진 천연기념물입니다. 성산에서 배로 약 15분이며, 해안 가까이에서도 수심이 급격히 깊어집니다." },
+  },
+};
