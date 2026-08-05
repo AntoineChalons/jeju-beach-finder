@@ -343,6 +343,18 @@ If you're re-verifying or contesting any of these, please cite an official sourc
 
 ---
 
+## Research provenance: recent additions
+
+The entries below were added in August 2026. Their Boolean flags are deliberately conservative: an activity or facility is marked available only where an official tourism listing or current map listing supports it.
+
+| Spot | Primary source | Map verification | Scope of evidence |
+|---|---|---|---|
+| Hado Beach (하도해수욕장) | [Visit Jeju](https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500677) | [Naver Map](https://map.naver.com/p/search/%ED%95%98%EB%8F%84%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5) · [Kakao Map](https://place.map.kakao.com/11340501) | Broad sand, shallow water, snorkelling/kayaking and public shower/toilet facilities. Map listings verify the public parking, family-oriented water play and seasonal safety coverage. |
+| Ojeoyeo Rock (오저여) | [VisitKorea linked data](http://data.visitkorea.or.kr/linkedview/3071816) | [Naver Map](https://map.naver.com/p/search/%EC%98%A4%EC%A0%80%EC%97%AC) · [Kakao Map](https://place.map.kakao.com/1365381) | Low-tide reef, sunrise/sunset scenery, exact coordinates and parking. It remains classified as an unsupervised photo/walk stop rather than a swimming beach. |
+| Namwon Keuneong Coast (큰엉해안경승지) | [Visit Jeju](https://www.visitjeju.net/en/detail/view?contentsid=CNTS_000000000019750) · [VisitKorea](https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=77775) | [Naver Map](https://map.naver.com/p/search/%EB%82%A8%EC%9B%90%20%ED%81%B0%EC%97%89%ED%95%B4%EC%95%88) · [Kakao Map](https://place.map.kakao.com/339316085) | Cliff-and-cave coastal walk, viewpoints, toilets and free parking. It remains marked unsupervised and non-swimming; [Tripadvisor](https://www.tripadvisor.com/Attraction_Review-g297885-d25437990-Reviews-Namwon_Keuneong_Coastal_Walkway-Jeju_Jeju_Island.html) provides additional visitor confirmation of the walk and toilets. |
+
+---
+
 ## Contributing
 
 Spotted a wrong fact, an outdated price, a beach that should be added, or a bug? Use the **"Suggest an edit"** button in the app sidebar — it opens this repo's [issue creation page](https://github.com/AntoineChalons/jeju-beach-finder/issues/new) in a new tab. Please include:
