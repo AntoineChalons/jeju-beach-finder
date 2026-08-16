@@ -89,12 +89,15 @@
   }
 
   function applyStaticTranslations() {
+    var values = {
+      count: Array.isArray(window.BEACHES) ? window.BEACHES.length : 0,
+    };
     root.lang = currentLocale;
     document.title = message("meta.title");
     document.querySelector('meta[name="description"]').setAttribute("content", message("meta.description"));
 
     document.querySelectorAll("[data-i18n]").forEach(function (element) {
-      element.textContent = message(element.getAttribute("data-i18n"));
+      element.textContent = message(element.getAttribute("data-i18n"), values);
     });
     document.querySelectorAll("[data-i18n-aria-label]").forEach(function (element) {
       element.setAttribute("aria-label", message(element.getAttribute("data-i18n-aria-label")));

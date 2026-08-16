@@ -6,7 +6,7 @@ var APP_TRANSLATIONS = {
       title: "Jeju Beach Finder — Compare & Choose Your Beach",
       description: "Sortable comparison dashboard, interactive map and recommendation engine for choosing a beach on Jeju Island.",
     },
-    brand: { title: "Jeju Beach Finder", subtitle: "29 spots, one decision", logoLabel: "Jeju Beach Finder logo" },
+    brand: { title: "Jeju Beach Finder", subtitle: "{count} spots, one decision", logoLabel: "Jeju Beach Finder logo" },
     language: { choose: "Choose language", current: "Language: {language}" },
     theme: { toLight: "Switch to light mode", toDark: "Switch to dark mode" },
     filters: {
@@ -65,7 +65,7 @@ var APP_TRANSLATIONS = {
       title: "济州海滩指南 — 比较并选择海滩",
       description: "用于选择济州岛海滩的比较面板、互动地图和推荐工具。",
     },
-    brand: { title: "济州海滩指南", subtitle: "29 处地点，轻松决定", logoLabel: "济州海滩指南标志" },
+    brand: { title: "济州海滩指南", subtitle: "{count} 处地点，轻松决定", logoLabel: "济州海滩指南标志" },
     language: { choose: "选择语言", current: "当前语言：{language}" },
     theme: { toLight: "切换至浅色模式", toDark: "切换至深色模式" },
     filters: {
@@ -124,7 +124,7 @@ var APP_TRANSLATIONS = {
       title: "済州ビーチファインダー — 比較して選ぶ",
       description: "済州島のビーチを選ぶための比較ダッシュボード、インタラクティブ地図、推薦ツール。",
     },
-    brand: { title: "済州ビーチファインダー", subtitle: "29スポット、迷わない選択", logoLabel: "済州ビーチファインダーのロゴ" },
+    brand: { title: "済州ビーチファインダー", subtitle: "{count}スポット、迷わない選択", logoLabel: "済州ビーチファインダーのロゴ" },
     language: { choose: "言語を選択", current: "現在の言語：{language}" },
     theme: { toLight: "ライトモードに切り替え", toDark: "ダークモードに切り替え" },
     filters: {
@@ -183,7 +183,7 @@ var APP_TRANSLATIONS = {
       title: "제주 해변 찾기 — 비교하고 선택하세요",
       description: "제주 해변 선택을 위한 비교 대시보드, 인터랙티브 지도, 추천 도구입니다.",
     },
-    brand: { title: "제주 해변 찾기", subtitle: "29곳, 한 번에 결정", logoLabel: "제주 해변 찾기 로고" },
+    brand: { title: "제주 해변 찾기", subtitle: "{count}곳, 한 번에 결정", logoLabel: "제주 해변 찾기 로고" },
     language: { choose: "언어 선택", current: "현재 언어: {language}" },
     theme: { toLight: "라이트 모드로 전환", toDark: "다크 모드로 전환" },
     filters: {

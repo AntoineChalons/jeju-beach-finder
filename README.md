@@ -19,6 +19,7 @@ Users can:
 
 The browser downloads a generated SQLite database and queries it with sql.js.
 The app remains a static GitHub Pages site. It has no application server.
+The header subtitle reads the current beach count from the loaded database.
 
 ## Data architecture
 
