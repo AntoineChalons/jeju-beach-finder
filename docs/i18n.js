@@ -49,13 +49,13 @@ var APP_TRANSLATIONS = {
     },
     coastName: "{region} coast",
     criteria: {
-      sand: "Sand", photos: "Good for photos", snorkel: "Good for snorkeling", surf: "Surfing",
+      sand: "Sand", photos: "Good for photos", snorkel: "Good for snorkeling", freedive: "Good for freediving", surf: "Surfing",
       cafes: "Cafes nearby", parking: "Free parking nearby", kids: "Easy for young children",
       showers: "Free public showers", sunbeds: "Sun beds available", windsurf: "Good for windsurfing",
       kitesurf: "Good for kite surfing", noLifeguard: "No lifeguard",
     },
     criteriaShort: {
-      sand: "Sand", photos: "Photos", snorkel: "Snorkel", surf: "Surf", cafes: "Cafes",
+      sand: "Sand", photos: "Photos", snorkel: "Snorkel", freedive: "Freedive", surf: "Surf", cafes: "Cafes",
       parking: "Parking", kids: "Kids", showers: "Showers", sunbeds: "Sun beds",
       windsurf: "Windsurf", kitesurf: "Kitesurf", noLifeguard: "No lifeguard",
     },
@@ -108,13 +108,13 @@ var APP_TRANSLATIONS = {
     },
     coastName: "{region}海岸",
     criteria: {
-      sand: "沙滩", photos: "适合拍照", snorkel: "适合浮潜", surf: "适合冲浪",
+      sand: "沙滩", photos: "适合拍照", snorkel: "适合浮潜", freedive: "适合自由潜水", surf: "适合冲浪",
       cafes: "附近有咖啡馆", parking: "附近免费停车", kids: "适合幼儿",
       showers: "免费公共淋浴", sunbeds: "提供躺椅", windsurf: "适合帆板",
       kitesurf: "适合风筝冲浪", noLifeguard: "无救生员",
     },
     criteriaShort: {
-      sand: "沙滩", photos: "拍照", snorkel: "浮潜", surf: "冲浪", cafes: "咖啡馆",
+      sand: "沙滩", photos: "拍照", snorkel: "浮潜", freedive: "自由潜水", surf: "冲浪", cafes: "咖啡馆",
       parking: "停车", kids: "亲子", showers: "淋浴", sunbeds: "躺椅",
       windsurf: "帆板", kitesurf: "风筝冲浪", noLifeguard: "无救生员",
     },
@@ -167,13 +167,13 @@ var APP_TRANSLATIONS = {
     },
     coastName: "{region}海岸",
     criteria: {
-      sand: "砂浜", photos: "写真向き", snorkel: "シュノーケリング向き", surf: "サーフィン向き",
+      sand: "砂浜", photos: "写真向き", snorkel: "シュノーケリング向き", freedive: "フリーダイビング向き", surf: "サーフィン向き",
       cafes: "近くにカフェ", parking: "近くに無料駐車場", kids: "小さな子ども向き",
       showers: "無料公共シャワー", sunbeds: "サンベッドあり", windsurf: "ウインドサーフィン向き",
       kitesurf: "カイトサーフィン向き", noLifeguard: "監視員なし",
     },
     criteriaShort: {
-      sand: "砂浜", photos: "写真", snorkel: "シュノーケル", surf: "サーフ", cafes: "カフェ",
+      sand: "砂浜", photos: "写真", snorkel: "シュノーケル", freedive: "フリーダイブ", surf: "サーフ", cafes: "カフェ",
       parking: "駐車場", kids: "子ども", showers: "シャワー", sunbeds: "サンベッド",
       windsurf: "ウインド", kitesurf: "カイト", noLifeguard: "監視員なし",
     },
@@ -226,13 +226,13 @@ var APP_TRANSLATIONS = {
     },
     coastName: "{region} 해안",
     criteria: {
-      sand: "모래 해변", photos: "사진 명소", snorkel: "스노클링 추천", surf: "서핑 가능",
+      sand: "모래 해변", photos: "사진 명소", snorkel: "스노클링 추천", freedive: "프리다이빙 추천", surf: "서핑 가능",
       cafes: "주변 카페", parking: "주변 무료 주차", kids: "어린아이와 쉬움",
       showers: "무료 공용 샤워", sunbeds: "선베드 있음", windsurf: "윈드서핑 추천",
       kitesurf: "카이트서핑 추천", noLifeguard: "안전요원 없음",
     },
     criteriaShort: {
-      sand: "모래", photos: "사진", snorkel: "스노클링", surf: "서핑", cafes: "카페",
+      sand: "모래", photos: "사진", snorkel: "스노클링", freedive: "프리다이빙", surf: "서핑", cafes: "카페",
       parking: "주차", kids: "어린이", showers: "샤워", sunbeds: "선베드",
       windsurf: "윈드서핑", kitesurf: "카이트", noLifeguard: "안전요원 없음",
     },
