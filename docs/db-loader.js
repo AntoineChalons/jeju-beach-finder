@@ -5,7 +5,7 @@
     "https://antoinechalons.github.io/public-data/beaches.db";
   var SQL_WASM_URL = "vendor/sql.js/sql-wasm.wasm";
   var BOOLEAN_FIELDS = [
-    "sand", "photos", "snorkel", "surf", "cafes", "parking", "kids",
+    "sand", "photos", "snorkel", "freedive", "surf", "cafes", "parking", "kids",
     "showers", "sunbeds", "windsurf", "kitesurf", "no_lifeguard",
   ];
 
@@ -61,11 +61,26 @@
     var bytes = new Uint8Array(await response.arrayBuffer());
     var database = new SQL.Database(bytes);
     try {
+      var availableColumns = {};
+      rows(database, "PRAGMA table_info(beaches)").forEach(function (column) {
+        availableColumns[column.name] = true;
+      });
+      // "freedive" was added after launch; an older published beaches.db may
+      // not have the column yet, so fall back to a constant until the new
+      // database is published. This keeps the app working in any merge order.
+      var selectColumns = [
+        "id", "name", "name_kr", "region", "lat", "lng",
+        "sand", "photos", "snorkel", "surf", "cafes", "parking", "kids",
+        "showers", "sunbeds", "windsurf", "kitesurf", "no_lifeguard",
+        "blurb", "naver_url", "source_url",
+      ];
+      selectColumns.splice(
+        selectColumns.indexOf("snorkel") + 1, 0,
+        availableColumns.freedive ? "freedive" : "0 AS freedive"
+      );
       var beaches = rows(
         database,
-        "SELECT id, name, name_kr, region, lat, lng, sand, photos, snorkel, " +
-          "surf, cafes, parking, kids, showers, sunbeds, windsurf, kitesurf, " +
-          "no_lifeguard, blurb, naver_url, source_url FROM beaches ORDER BY rowid"
+        "SELECT " + selectColumns.join(", ") + " FROM beaches ORDER BY rowid"
       ).map(toBeach);
       var translations = {};
       rows(

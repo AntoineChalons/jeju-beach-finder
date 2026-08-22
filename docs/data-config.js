@@ -6,6 +6,7 @@ var CRITERIA = [
   { key: "sand", label: "Sand", icon: "palmtree" },
   { key: "photos", label: "Good for photos", icon: "camera" },
   { key: "snorkel", label: "Good for snorkeling", icon: "fish" },
+  { key: "freedive", label: "Good for freediving", icon: "anchor" },
   { key: "surf", label: "Surfing", icon: "waves" },
   { key: "cafes", label: "Cafes nearby", icon: "coffee" },
   { key: "parking", label: "Free parking nearby", icon: "square-parking" },
